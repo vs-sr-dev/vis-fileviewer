@@ -1,0 +1,12 @@
+SYSTEM        windows
+NAME          ..\build\VIEWER.EXE
+FILE          ..\build\viewer.obj
+OPTION        MAP=..\build\VIEWER.MAP
+OPTION        QUIET
+OPTION        DESCRIPTION 'VIS File Viewer (Modular Windows)'
+OPTION        STACK=8192
+OPTION        HEAPSIZE=8192
+IMPORT        hcGetCursorPos HC.HCGETCURSORPOS
+IMPORT        DisplayDib     DISPDIB.DISPLAYDIB
+IMPORT        __A000H        KERNEL.__A000H
+LIBRARY       mmsystem
