@@ -284,8 +284,13 @@ static BOOL        g_flcPalOnly;     /* pre-scan pass: decode palette only, no p
 #define FLC_ROW(ly) (g_dstBase + (DWORD)(ly) * SCR_W)
 
 /* VIS timing: GetTickCount/WM_TIMER are quantized to ~55 ms (BIOS 18.2 Hz) and
- * unusable for >18 fps pacing. Use the PIT directly: ~596 kHz on MAME-VIS.   */
-#define PIT_HZ 596015UL
+ * unusable for >18 fps pacing. Use the PIT directly: ~596 kHz on MAME-VIS.
+ * CORRECTED 2026-11-30 (visPC session 5): the PIT runs at 1193182 Hz, on MAME
+ * too (AT_MB clocks it at 4772720/4) and as the whole VIS ROM assumes. The
+ * "596 kHz" came from the WolfVIS A.10.1 music scheduler, whose skip-the-gap
+ * cap threw away real time (see WolfVIS A.27). With 596015 every video frame
+ * waited half of its FLC time.                                              */
+#define PIT_HZ 1193182UL   /* was 596015 */
 static WORD ReadPit(void)
 {
     BYTE lo, hi;
